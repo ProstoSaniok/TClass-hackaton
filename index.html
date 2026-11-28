@@ -75,13 +75,17 @@
       <h1 id="question-title" tabindex="-1"></h1>
       <div id="answers"></div>
       <p id="feedback" role="status"></p>
-      <button id="next-button" class="primary" hidden>Дальше</button>
+      <div class="game-actions">
+        <button id="next-button" class="primary" hidden>Дальше</button>
+        <button id="finish-button">Завершить досрочно</button>
+      </div>
     </section>
 
     <section id="result-screen" class="panel result" aria-labelledby="result-title" hidden>
       <span class="check-mark result-check" aria-hidden="true">✓</span>
       <h1 id="result-title" tabindex="-1">Викторина пройдена!</h1>
       <p id="result-topic"></p>
+      <p id="result-progress" hidden>Дано ответов — <strong id="result-answered"></strong></p>
       <div class="totals">
         <div>
           <small>Верных ответов</small>

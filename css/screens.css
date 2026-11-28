@@ -265,6 +265,32 @@ progress {
   font-weight: 700;
 }
 
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 18px;
+}
+
+.game-actions .primary {
+  margin-top: 0;
+}
+
+#finish-button {
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#finish-button:hover {
+  color: var(--purple);
+}
+
 .result-check {
   width: 45px;
   height: 45px;
