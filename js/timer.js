@@ -2,7 +2,7 @@ const timer = document.querySelector("#timer");
 let startTime = 0;
 let timerId;
 
-function formatTime(totalSeconds) {
+export function formatTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
   const remainder = String(totalSeconds % 60).padStart(2, "0");
   return minutes + ":" + remainder;
@@ -14,13 +14,13 @@ function updateTimer() {
   return seconds;
 }
 
-function startTimer() {
+export function startTimer() {
   startTime = Date.now();
   updateTimer();
   timerId = setInterval(updateTimer, 1000);
 }
 
-function stopTimer() {
+export function stopTimer() {
   clearInterval(timerId);
   return updateTimer();
 }

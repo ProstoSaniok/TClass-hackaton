@@ -1,3 +1,7 @@
+import { questions } from "./questions.js";
+import { startTimer, stopTimer, formatTime } from "./timer.js";
+import { saveRecord, showRecords } from "./records.js";
+
 const startScreen = document.querySelector("#start-screen");
 const gameScreen = document.querySelector("#game-screen");
 const resultScreen = document.querySelector("#result-screen");

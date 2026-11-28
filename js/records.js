@@ -1,3 +1,5 @@
+import { formatTime } from "./timer.js";
+
 const storageKey = "examQuizRecords";
 let records = loadRecords();
 let canSaveRecords = true;
@@ -11,7 +13,7 @@ function loadRecords(fallback = []) {
   }
 }
 
-function saveRecord(record) {
+export function saveRecord(record) {
   if (canSaveRecords) records = loadRecords(records);
   records.push(record);
   records.sort((a, b) => {
@@ -28,7 +30,7 @@ function saveRecord(record) {
   }
 }
 
-function showRecords() {
+export function showRecords() {
   const body = document.querySelector("#records-body");
   body.textContent = "";
   document.querySelector("#empty-records").hidden = records.length > 0;
