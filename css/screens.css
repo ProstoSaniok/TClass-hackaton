@@ -36,33 +36,11 @@
 }
 
 .flashcards {
-  position: relative;
-  width: 180px;
-  height: 125px;
-  margin-right: 24px;
-}
-
-.front-card,
-.back-card {
-  position: absolute;
-  width: 137px;
-  height: 96px;
-  border: 2px solid var(--ink);
-  border-radius: 9px;
-}
-
-.back-card {
-  left: 35px;
-  top: 22px;
-  transform: rotate(12deg);
-  background: #f7d66d;
-}
-
-.front-card {
-  top: 6px;
-  transform: rotate(-10deg);
-  background: #fffaf0;
-  box-shadow: 3px 3px var(--ink);
+  display: block;
+  flex: none;
+  width: clamp(110px, 19vw, 212px);
+  height: auto;
+  margin-right: 6px;
 }
 
 fieldset {
@@ -280,10 +258,6 @@ progress {
     padding: 26px 20px;
   }
 
-  .flashcards {
-    display: none;
-  }
-
   .game-meta strong {
     width: 100%;
   }
@@ -292,6 +266,16 @@ progress {
   td {
     padding: 9px 3px;
     font-size: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .flashcards {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    width: clamp(52px, 14vw, 70px);
+    margin: 0;
   }
 }
 
