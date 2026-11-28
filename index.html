@@ -4,19 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Зачёт — Викторина перед экзаменом</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <script src="js/questions.js" defer></script>
+  <script src="js/timer.js" defer></script>
+  <script src="js/records.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="header-inner">
-      <span class="brand"><span class="brand-mark" aria-hidden="true">✓</span>Зачёт</span>
-      <a id="records-link" href="#records">Таблица рекордов <span aria-hidden="true">↓</span></a>
+    <div class="container header-inner">
+      <span class="brand">
+        <span class="check-mark brand-mark" aria-hidden="true">✓</span>Зачёт
+      </span>
+      <a id="records-link" href="#records">
+        Таблица рекордов <span aria-hidden="true">↓</span>
+      </a>
     </div>
   </header>
 
-  <main>
-    <section id="start-screen">
+  <main class="container">
+    <section id="start-screen" aria-labelledby="start-title">
       <div class="hero">
         <div class="hero-copy">
           <h1 id="start-title" tabindex="-1">Викторина<br>перед экзаменом</h1>
@@ -27,30 +35,41 @@
           <div class="front-card">&lt;/&gt;</div>
         </div>
       </div>
+
       <fieldset>
         <legend>Выбери тему</legend>
         <div class="topics">
           <label class="topic">
             <span class="topic-icon html-icon" aria-hidden="true">&lt;/&gt;</span>
-            <span><strong>HTML и CSS</strong><small>Разметка и стили</small></span>
+            <span>
+              <strong>HTML и CSS</strong>
+              <small>Разметка и стили</small>
+            </span>
             <input type="radio" name="topic" value="HTML и CSS" checked>
           </label>
           <label class="topic">
             <span class="topic-icon js-icon" aria-hidden="true">JS</span>
-            <span><strong>Основы JavaScript</strong><small>Переменные, массивы и условия</small></span>
+            <span>
+              <strong>Основы JavaScript</strong>
+              <small>Переменные, массивы и условия</small>
+            </span>
             <input type="radio" name="topic" value="Основы JavaScript">
           </label>
         </div>
       </fieldset>
-      <button id="start-button" class="primary">Начать <span aria-hidden="true">→</span></button>
+
+      <button id="start-button" class="primary">
+        Начать <span aria-hidden="true">→</span>
+      </button>
     </section>
 
-    <section id="game-screen" class="panel" hidden>
+    <section id="game-screen" class="panel" aria-labelledby="question-title" hidden>
       <div class="game-meta">
         <strong id="game-topic"></strong>
         <span>Очки <b id="score">0</b></span>
         <span>Время <b id="timer">0:00</b></span>
       </div>
+
       <label id="question-number" for="progress"></label>
       <progress id="progress" max="5" value="1"></progress>
       <h1 id="question-title" tabindex="-1"></h1>
@@ -59,26 +78,46 @@
       <button id="next-button" class="primary" hidden>Дальше</button>
     </section>
 
-    <section id="result-screen" class="panel result" hidden>
-      <span class="result-check" aria-hidden="true">✓</span>
+    <section id="result-screen" class="panel result" aria-labelledby="result-title" hidden>
+      <span class="check-mark result-check" aria-hidden="true">✓</span>
       <h1 id="result-title" tabindex="-1">Викторина пройдена!</h1>
       <p id="result-topic"></p>
       <div class="totals">
-        <div><small>Верных ответов</small><strong id="result-score"></strong></div>
-        <div><small>Время</small><strong id="result-time"></strong></div>
+        <div>
+          <small>Верных ответов</small>
+          <strong id="result-score"></strong>
+        </div>
+        <div>
+          <small>Время</small>
+          <strong id="result-time"></strong>
+        </div>
       </div>
     </section>
 
-    <section id="records">
-      <div class="records-heading"><h2>Таблица рекордов</h2><span>Топ-5</span></div>
+    <section id="records" aria-labelledby="records-title">
+      <div class="records-heading">
+        <h2 id="records-title">Таблица рекордов</h2>
+        <span>Топ-5</span>
+      </div>
       <p id="empty-records">Рекордов пока нет. Выбери тему и пройди первую викторину.</p>
+
       <table id="records-table" aria-label="Пять лучших результатов" hidden>
-        <thead><tr><th scope="col">Место</th><th scope="col">Тема</th><th scope="col">Очки</th><th scope="col">Время</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">Место</th>
+            <th scope="col">Тема</th>
+            <th scope="col">Очки</th>
+            <th scope="col">Время</th>
+          </tr>
+        </thead>
         <tbody id="records-body"></tbody>
       </table>
       <p id="storage-message" role="status" hidden>Браузер не разрешил сохранить рекорд. Результаты видны до закрытия страницы.</p>
     </section>
-    <button id="back-button" class="primary" hidden>К выбору темы <span aria-hidden="true">→</span></button>
+
+    <button id="back-button" class="primary" hidden>
+      К выбору темы <span aria-hidden="true">→</span>
+    </button>
   </main>
 </body>
 </html>
