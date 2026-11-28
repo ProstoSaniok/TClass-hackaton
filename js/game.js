@@ -19,7 +19,6 @@ function showScreen(screen) {
   gameScreen.hidden = screen !== gameScreen;
   resultScreen.hidden = screen !== resultScreen;
   recordsSection.hidden = screen === gameScreen;
-  document.querySelector("#records-link").hidden = screen === gameScreen;
   backButton.hidden = screen !== resultScreen;
   window.scrollTo(0, 0);
 }

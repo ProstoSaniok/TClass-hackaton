@@ -80,7 +80,6 @@ small {
   display: flex;
   align-items: center;
   min-height: 68px;
-  justify-content: space-between;
 }
 
 .brand {
@@ -95,12 +94,6 @@ small {
 
 .brand:hover {
   color: var(--purple);
-}
-
-#records-link {
-  color: var(--ink);
-  font-size: 14px;
-  text-underline-offset: 4px;
 }
 
 main {
