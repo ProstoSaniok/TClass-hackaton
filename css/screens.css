@@ -59,14 +59,10 @@
 }
 
 .front-card {
-  display: grid;
-  place-items: center;
   top: 6px;
   transform: rotate(-10deg);
   background: #fffaf0;
   box-shadow: 3px 3px var(--ink);
-  color: var(--purple);
-  font: bold 43px monospace;
 }
 
 fieldset {
@@ -113,29 +109,6 @@ legend {
 
 .topic strong {
   font-size: 18px;
-}
-
-.topic-icon {
-  padding: 10px 0;
-  min-width: 46px;
-  border-radius: 9px;
-  font: bold 19px/1.35 monospace;
-  text-align: center;
-}
-
-.riddle-icon {
-  background: #e4d9ff;
-  color: #543299;
-}
-
-.philosophy-icon {
-  background: #ffedab;
-  color: #654900;
-}
-
-.toy-icon {
-  background: #dbf4e4;
-  color: #285b3f;
 }
 
 #records {
@@ -280,27 +253,6 @@ progress {
 
 .game-actions .primary {
   margin-top: 0;
-}
-
-#finish-button {
-  min-height: 44px;
-  padding: 6px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-#finish-button:hover {
-  color: var(--purple);
-}
-
-.result-check {
-  width: 45px;
-  height: 45px;
-  margin-bottom: 18px;
-  font-size: 27px;
 }
 
 .result h1 {

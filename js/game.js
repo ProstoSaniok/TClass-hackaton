@@ -121,10 +121,13 @@ function nextQuestion() {
 }
 
 function returnToTopics() {
+  if (!gameScreen.hidden && finalSeconds === null) stopTimer();
   showScreen(startScreen);
+  showRecords();
   document.querySelector("#start-title").focus();
 }
 
+document.querySelector(".brand").addEventListener("click", returnToTopics);
 document.querySelector("#start-button").addEventListener("click", startGame);
 nextButton.addEventListener("click", nextQuestion);
 finishButton.addEventListener("click", () => {

@@ -76,35 +76,25 @@ small {
   margin: auto;
 }
 
-.header-inner,
-.brand {
+.header-inner {
   display: flex;
   align-items: center;
-}
-
-.header-inner {
   min-height: 68px;
   justify-content: space-between;
 }
 
 .brand {
-  gap: 9px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
   font-size: 26px;
   font-weight: 800;
 }
 
-.check-mark {
-  display: inline-grid;
-  place-items: center;
-  background: var(--purple);
-  color: white;
-  border-radius: 10px;
-}
-
-.brand-mark {
-  width: 31px;
-  height: 31px;
-  font-size: 22px;
+.brand:hover {
+  color: var(--purple);
 }
 
 #records-link {
@@ -117,22 +107,33 @@ main {
   padding: 30px 0 48px;
 }
 
+.primary,
+.secondary {
+  padding: 11px 23px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
 .primary {
   margin-top: 18px;
-  padding: 11px 23px;
   background: var(--purple);
   color: white;
-  font-weight: 700;
   border: 0;
-  border-radius: 9px;
 }
 
 .primary:hover {
   background: #432891;
 }
 
-.primary span {
-  margin-left: 15px;
+.secondary {
+  padding: 10px 22px;
+  border: 1px solid var(--purple);
+  background: #f4f0ff;
+  color: var(--purple);
+}
+
+.secondary:hover {
+  background: #e4d9ff;
 }
 
 .panel {
@@ -157,7 +158,8 @@ main {
     font-size: 23px;
   }
 
-  .primary {
+  .primary,
+  .secondary {
     width: 100%;
   }
 }
