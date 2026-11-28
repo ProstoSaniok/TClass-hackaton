@@ -187,9 +187,12 @@ progress {
   font-weight: 600;
 }
 
-#answers button:hover:enabled {
-  background: #f4f0ff;
-  border-color: var(--purple);
+@media (hover: hover) and (pointer: fine) {
+  .topic:hover:not(:has(input:checked)),
+  #answers button:enabled:hover {
+    background: #f8f5ff;
+    border-color: #9a85d0;
+  }
 }
 
 #answers button.correct {

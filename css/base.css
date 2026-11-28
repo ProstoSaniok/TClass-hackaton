@@ -92,10 +92,6 @@ small {
   font-weight: 800;
 }
 
-.brand:hover {
-  color: var(--purple);
-}
-
 main {
   padding: 30px 0 48px;
 }
@@ -114,10 +110,6 @@ main {
   border: 0;
 }
 
-.primary:hover {
-  background: #432891;
-}
-
 .secondary {
   padding: 10px 22px;
   border: 1px solid var(--purple);
@@ -125,8 +117,42 @@ main {
   color: var(--purple);
 }
 
-.secondary:hover {
-  background: #e4d9ff;
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover {
+    color: var(--purple);
+  }
+
+  .primary:enabled:hover {
+    background: #432891;
+  }
+
+  .secondary:enabled:hover {
+    background: #e4d9ff;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand {
+    transition: color 140ms ease-out;
+  }
+
+  .primary,
+  .secondary,
+  .topic,
+  #answers button:enabled {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out,
+      box-shadow 140ms ease-out, transform 140ms ease-out;
+  }
+
+  :is(.primary, .secondary):enabled:hover,
+  .topic:hover,
+  #answers button:enabled:hover {
+    box-shadow: 0 3px 8px rgb(57 39 97 / 12%);
+  }
+
+  :is(.primary, .secondary):enabled:hover:not(:active) {
+    transform: translateY(-1px);
+  }
 }
 
 .panel {
