@@ -123,14 +123,19 @@ legend {
   text-align: center;
 }
 
-.html-icon {
+.riddle-icon {
   background: #e4d9ff;
   color: #543299;
 }
 
-.js-icon {
+.philosophy-icon {
   background: #ffedab;
   color: #654900;
+}
+
+.toy-icon {
+  background: #dbf4e4;
+  color: #285b3f;
 }
 
 #records {
@@ -286,6 +291,12 @@ progress {
   font-size: 30px;
 }
 
+@media (max-width: 860px) {
+  .topics {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 650px) {
   .hero {
     padding: 26px 20px;
@@ -293,10 +304,6 @@ progress {
 
   .flashcards {
     display: none;
-  }
-
-  .topics {
-    flex-direction: column;
   }
 
   .game-meta strong {
