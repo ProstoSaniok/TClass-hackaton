@@ -94,22 +94,30 @@
 
     <section id="records" aria-labelledby="records-title">
       <div class="records-heading">
-        <h2 id="records-title">Таблица рекордов</h2>
+        <h2 id="records-title">Рекорды</h2>
         <span>Топ-5</span>
       </div>
       <p id="empty-records">Рекордов пока нет. Выбери тему и пройди первую викторину.</p>
 
-      <table id="records-table" aria-label="Пять лучших результатов" hidden>
-        <thead>
-          <tr>
-            <th scope="col">Место</th>
-            <th scope="col">Тема</th>
-            <th scope="col">Очки</th>
-            <th scope="col">Время</th>
-          </tr>
-        </thead>
-        <tbody id="records-body"></tbody>
-      </table>
+      <ol id="records-list" role="list" aria-label="Пять лучших результатов" hidden></ol>
+      <template id="record-template">
+        <li class="record-card">
+          <div class="record-heading">
+            <h3 class="record-topic"></h3>
+            <span class="record-rank"></span>
+          </div>
+          <dl class="record-stats">
+            <div>
+              <dt>Верно</dt>
+              <dd class="record-score"><span class="record-correct"></span><span class="record-total"></span></dd>
+            </div>
+            <div>
+              <dt>Время</dt>
+              <dd class="record-time"></dd>
+            </div>
+          </dl>
+        </li>
+      </template>
       <p id="storage-message" role="status" hidden>Браузер не разрешил сохранить рекорд. Результаты видны до закрытия страницы.</p>
     </section>
 

@@ -50,32 +50,38 @@ function showQuestion() {
   nextButton.hidden = true;
   answers.textContent = "";
 
-  for (let i = 0; i < question.answers.length; i++) {
+  const buttons = question.answers.map(answer => {
     const button = document.createElement("button");
-    button.textContent = question.answers[i];
-    button.addEventListener("click", () => checkAnswer(i));
-    answers.append(button);
+    button.textContent = answer;
+    return button;
+  });
+  const correctButton = buttons[question.correctIndex];
+  for (let i = buttons.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
   }
+  for (const button of buttons) {
+    button.addEventListener("click", () => checkAnswer(button, correctButton));
+  }
+  answers.append(...buttons);
   title.focus();
 }
 
-function checkAnswer(choice) {
-  const question = questions[topic][questionIndex];
-  const buttons = answers.querySelectorAll("button");
-  if (buttons[choice].disabled) return;
-  for (const button of buttons) {
+function checkAnswer(selectedButton, correctButton) {
+  if (selectedButton.disabled) return;
+  for (const button of answers.querySelectorAll("button")) {
     button.disabled = true;
   }
   answeredCount++;
 
-  buttons[question.correctIndex].classList.add("correct");
-  buttons[choice].classList.add("flash");
-  if (choice === question.correctIndex) {
+  correctButton.classList.add("correct");
+  selectedButton.classList.add("flash");
+  if (selectedButton === correctButton) {
     score++;
     feedback.textContent = "Верно!";
   } else {
-    buttons[choice].classList.add("wrong");
-    feedback.textContent = "Неверно. Правильный ответ — " + question.answers[question.correctIndex];
+    selectedButton.classList.add("wrong");
+    feedback.textContent = "Неверно. Правильный ответ — " + correctButton.textContent;
   }
   document.querySelector("#score").textContent = score;
 
@@ -92,7 +98,7 @@ function finishRound() {
   if (finalSeconds !== null) return;
   finalSeconds = stopTimer();
   finishButton.hidden = true;
-  saveRecord({ topic, score, seconds: finalSeconds });
+  saveRecord({ topic, score, total: questions[topic].length, seconds: finalSeconds });
 }
 
 function showResult() {

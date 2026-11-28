@@ -29,17 +29,20 @@ function saveRecord(record) {
 }
 
 function showRecords() {
-  const body = document.querySelector("#records-body");
-  body.textContent = "";
-  document.querySelector("#empty-records").hidden = records.length > 0;
-  document.querySelector("#records-table").hidden = records.length === 0;
+  const list = document.querySelector("#records-list");
+  const template = document.querySelector("#record-template");
+  list.replaceChildren();
+  list.hidden = records.length === 0;
+  document.querySelector("#empty-records").hidden = !list.hidden;
 
-  for (let i = 0; i < records.length; i++) {
-    const record = records[i];
-    const row = body.insertRow();
-    row.insertCell().textContent = i + 1;
-    row.insertCell().textContent = record.topic;
-    row.insertCell().textContent = record.score;
-    row.insertCell().textContent = formatTime(record.seconds);
+  for (const [index, record] of records.entries()) {
+    const card = template.content.cloneNode(true);
+    const total = record.total ?? questions[record.topic]?.length;
+    card.querySelector(".record-topic").textContent = record.topic;
+    card.querySelector(".record-rank").textContent = (index + 1) + "-е место";
+    card.querySelector(".record-correct").textContent = record.score;
+    if (total) card.querySelector(".record-total").textContent = " из " + total;
+    card.querySelector(".record-time").textContent = formatTime(record.seconds);
+    list.append(card);
   }
 }

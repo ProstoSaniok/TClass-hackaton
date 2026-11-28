@@ -115,26 +115,83 @@ legend {
   color: var(--muted);
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+#records-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-th,
-td {
-  text-align: left;
-  padding: 10px 7px;
-  border-bottom: 1px solid var(--line);
+.record-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
 }
 
-th {
-  font-size: 14px;
+.record-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.record-topic {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.record-rank {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #f2f1f4;
   color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-td:first-child {
+.record-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+}
+
+.record-stats > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.record-stats dt,
+.record-total {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.record-stats dd {
+  margin: 2px 0 0;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-correct {
   color: var(--purple);
+}
+
+.record-total {
+  font-weight: 500;
 }
 
 #storage-message {
@@ -263,12 +320,6 @@ progress {
 
   .game-meta strong {
     width: 100%;
-  }
-
-  th,
-  td {
-    padding: 9px 3px;
-    font-size: 14px;
   }
 }
 
